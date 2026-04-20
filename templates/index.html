@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-powered stock price predictor using Linear Regression. Enter OHLCV data to get next-day closing price predictions." />
+  <title>StockSense AI – Next-Day Price Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ─── Background canvas ─────────────────── -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ─── Header ───────────────────────────── -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">📈</span>
+      <span class="logo-text">StockSense <span class="accent">AI</span></span>
+    </div>
+    <div class="badge" id="health-badge">connecting…</div>
+  </header>
+
+  <!-- ─── Hero ─────────────────────────────── -->
+  <section class="hero">
+    <h1>Predict Tomorrow's<br /><span class="gradient-text">Closing Price</span></h1>
+    <p class="subtitle">
+      Enter today's OHLCV data and our Linear&nbsp;Regression model will forecast the next-day closing price in milliseconds.
+    </p>
+  </section>
+
+  <!-- ─── Main card ─────────────────────────── -->
+  <main class="card-wrapper">
+    <div class="card" id="predict-card">
+
+      <h2 class="card-title">Market Inputs</h2>
+
+      <form id="predict-form" novalidate>
+        <div class="field-grid">
+
+          <div class="field-group">
+            <label for="open-price">Open Price ($)</label>
+            <div class="input-wrap">
+              <span class="input-icon">$</span>
+              <input id="open-price"  name="open"   type="number" step="0.01" placeholder="e.g. 150.00" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="high-price">High Price ($)</label>
+            <div class="input-wrap">
+              <span class="input-icon">$</span>
+              <input id="high-price"  name="high"   type="number" step="0.01" placeholder="e.g. 155.00" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="low-price">Low Price ($)</label>
+            <div class="input-wrap">
+              <span class="input-icon">$</span>
+              <input id="low-price"   name="low"    type="number" step="0.01" placeholder="e.g. 148.00" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="volume">Volume</label>
+            <div class="input-wrap">
+              <span class="input-icon">📊</span>
+              <input id="volume"      name="volume" type="number" step="1"    placeholder="e.g. 5000000" required />
+            </div>
+          </div>
+
+        </div><!-- /.field-grid -->
+
+        <button type="submit" id="predict-btn" class="btn-primary">
+          <span class="btn-text">Predict Close Price</span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <!-- Result panel (hidden until response) -->
+      <div id="result-panel" class="result-panel hidden" role="status" aria-live="polite">
+        <div class="result-label">Predicted Next-Day Close</div>
+        <div class="result-value" id="result-value">–</div>
+        <div class="result-meta" id="result-meta"></div>
+      </div>
+
+      <!-- Error panel -->
+      <div id="error-panel" class="error-panel hidden" role="alert">
+        <span class="error-icon">⚠</span>
+        <span id="error-msg"></span>
+      </div>
+
+    </div><!-- /.card -->
+
+    <!-- How-it-works mini strip -->
+    <div class="how-strip">
+      <div class="how-step"><span class="step-num">1</span><span>Enter OHLCV data</span></div>
+      <div class="how-arrow">→</div>
+      <div class="how-step"><span class="step-num">2</span><span>POST to /predict</span></div>
+      <div class="how-arrow">→</div>
+      <div class="how-step"><span class="step-num">3</span><span>ML model returns close</span></div>
+    </div>
+  </main>
+
+  <!-- ─── Footer ───────────────────────────── -->
+  <footer class="site-footer">
+    <p>Built with Flask · Scikit-learn · AWS EC2 &nbsp;|&nbsp; <a href="/health" target="_blank">/health</a></p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

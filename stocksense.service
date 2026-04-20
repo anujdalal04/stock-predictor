@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────
+# /etc/systemd/system/stocksense.service
+#
+# Systemd service unit for StockSense AI.
+# Manages Gunicorn as a persistent background service.
+#
+# Usage (on EC2):
+#   sudo cp stocksense.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable stocksense
+#   sudo systemctl start stocksense
+# ─────────────────────────────────────────────
+
+[Unit]
+Description=StockSense AI – Gunicorn Flask App
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/stock-predictor
+
+# Activate venv and set environment variables
+Environment="PATH=/home/ubuntu/stock-predictor/venv/bin"
+Environment="FLASK_DEBUG=false"
+Environment="PORT=5000"
+
+# Start Gunicorn with 3 workers
+# -w 3          → 3 worker processes (use 2*CPUs+1 in production)
+# --bind        → listen on all interfaces, port 5000
+# --timeout 120 → kill hanging workers after 120s
+# --access-logfile → log HTTP access to stdout (systemd captures it)
+ExecStart=/home/ubuntu/stock-predictor/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 0.0.0.0:5000 \
+    --timeout 120 \
+    --access-logfile - \
+    --error-logfile - \
+    app:app
+
+# Automatic restart on failure
+Restart=on-failure
+RestartSec=5s
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=stocksense
+
+[Install]
+WantedBy=multi-user.target
